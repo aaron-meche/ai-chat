@@ -8,34 +8,46 @@
 
 import { writable } from 'svelte/store'
 
-const app_title = "myapp_0.0.0"
+const app_title = "ai_chat_0.1.0"
 const storage_ref = `ldb-${app_title}`
 
 let initial_db = {
-    user: {},
+    chats: [],
+    activeChat: null,
+    settings: {
+        model: 'claude-sonnet-4-6',
+        temperature: 0.7,
+        systemPrompt: '',
+        structuredOutput: false,
+        jsonSchema: '',
+        apiKey: '',
+        writingSamples: [],
+    }
 }
 
 const storage = {
     read: function (location) {
-        if (typeof window =="undefined") return
+        if (typeof window == "undefined") return
         return localStorage[location] || null
     },
     write: function (location, value) {
-        if (typeof window =="undefined") return
+        if (typeof window == "undefined") return
         localStorage[location] = value
     },
     clear: function() {
-        if (typeof window =="undefined") return
+        if (typeof window == "undefined") return
         localStorage.clear()
     },
     exists: function (location) {
-		if (typeof window =="undefined") return
-        if (localStorage[location])      return true
-		else                             return false
-	}
+        if (typeof window == "undefined") return
+        if (localStorage[location]) return true
+        else                         return false
+    }
 }
 
-export const db = storage.exists(storage_ref) ? writable(JSON.parse(storage.read(storage_ref))) : writable(initial_db)
+export const db = storage.exists(storage_ref)
+    ? writable(JSON.parse(storage.read(storage_ref)))
+    : writable(initial_db)
 
 export const clearDB = () => {
     db.update(data => {

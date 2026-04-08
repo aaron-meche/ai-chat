@@ -39,6 +39,7 @@
 	.bottom-content{
 		display: grid;
 		grid-template-columns: min-content auto;
+		overflow: hidden;
 	}
 
 </style>
